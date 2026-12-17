@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FARBOUND · yauchai2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff5df;color:#125451;font:600 16px system-ui,sans-serif}main{display:grid;min-height:100svh;grid-template-rows:1fr auto;text-align:center}
+header{position:relative;background:#86dfff url(/farbound/assets/title_sky.d01fea66d410ed8e.png) center/cover;display:grid;place-items:center;min-height:57svh;overflow:hidden}
+header img{position:absolute;width:clamp(300px,55vw,760px);max-width:94%;height:90%;object-fit:contain;bottom:4%;filter:drop-shadow(0 10px 8px #71490030)}
+section{padding:24px 12px 32px}h1{font:1000 clamp(38px,7vw,72px)/1 system-ui;margin:0 0 20px;letter-spacing:-.045em}a,button{display:inline-block;color:inherit;font:inherit;cursor:pointer;border:0;background:none;padding:12px;text-decoration:underline;text-underline-offset:4px}a:hover,button:hover{color:#903619}.play{background:#ffcc44;border-radius:40px;text-decoration:none;box-shadow:0 4px #d88818;padding:14px 48px;font-size:20px}details{margin:20px auto 0;font-size:14px}summary{cursor:pointer}p{font-weight:400}
+</style>
+<main><header><img alt="" src="/farbound/assets/title_hunt.a5f320f6ff8ae3f0.png"></header>
+<section><h1>FARBOUND</h1><a class="play" href="/farbound/">開始冒險</a> <a href="/farbound/beta/">測試版 Beta</a>
+<details><summary>舊版與存檔</summary><p>舊版保留搬遷前的進度。請使用原來的瀏覽器和裝置。</p>
+<a href="/farbound/archive/6/">6.9.1</a><a href="/farbound/archive/7/">Beta 7</a><a href="/farbound/archive/8/">Beta 8</a><a href="/farbound/archive/9/">Beta 9</a><a href="/farbound/archive/11/">Beta 11</a><br>
+<button id="backup">下載本機存檔備份</button><output id="message"></output></details></section></main>
+<script>
+document.querySelector('#backup').onclick=()=>{
+ const msg=document.querySelector('#message')
+ try{
+ const data=Object.fromEntries(Object.keys(localStorage).filter(k=>/^(FARBOUND\.(play|beta|archive\d+)\.)?StarKnight\.(Voyage|Citadel)\./.test(k)).map(k=>[k,localStorage.getItem(k)]))
+ if(!Object.keys(data).length){msg.textContent='找不到本機存檔';return}
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}))
+ a.download='FARBOUND-'+new Date().toISOString().slice(0,10)+'.json'
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }catch{msg.textContent='未能讀取本機存檔'}
+}
+</script></html>
