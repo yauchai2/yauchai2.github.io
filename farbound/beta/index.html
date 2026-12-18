@@ -1,31 +1,15 @@
 <!doctype html>
-<html lang="zh-Hant"><head><base href="/farbound/"><meta name="farbound-channel" content="beta"><script>// One lexical binding for these classic scripts. Never modify the browser Storage prototype.
-const localStorage = (() => {
-  const channel = 'beta'
-  const prefix = 'FARBOUND.' + channel + '.'
-  const inherited = channel === 'play' || channel.startsWith('archive')
-  const store = () => channel === 'dev' ? window.sessionStorage : window.localStorage
-  function getItem(k) {
-    const db = store()
-    const current = db.getItem(prefix+k)
-    if (current !== null || !inherited) return current
-    const original = db.getItem(k)
-    if (original !== null) return original
-    // The game normally skips older practice slots. Keep practice separate from normal play.
-    if (channel === 'play' && /^StarKnight\.Voyage\.v11\.Rookie(?:\.Options)?$/.test(k)) {
-      for (const v of [9,8,7,5]) {
-        const value = db.getItem(k.replace('v11','v'+v))
-        if (value !== null) return value
-      }
-    }
-    return null
-  }
-  return Object.freeze({getItem,setItem(k,value) {
-    // Atomic per key. Old keys stay intact even if storage runs out.
-    store().setItem(prefix+k,value)
-  }})
+<html lang="zh-Hant"><head><script>// The deployed Beta has always used FARBOUND.beta.<legacy key>. Keep the
+// channel marker in exported archives, but use the existing keys on disk.
+const localStorage=(()=>{
+ const key=name=>'FARBOUND.beta.'+name.replace(/^(StarKnight\.Voyage\.v\d+)\.Beta(?=\.|$)/,'$1')
+ return Object.freeze({
+  getItem:name=>window.localStorage.getItem(key(name)),
+  setItem:(name,value)=>window.localStorage.setItem(key(name),value),
+  removeItem:name=>window.localStorage.removeItem(key(name))
+ })
 })()
-</script><meta name="farbound-build" content="FB-101.9c4d7d4"><meta charset="utf-8">
+</script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%226%22%20y%3D%2210%22%20width%3D%2252%22%20height%3D%2252%22%20rx%3D%2212%22%20fill%3D%22%23753e1c%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%228%22%20width%3D%2246%22%20height%3D%2248%22%20rx%3D%2210%22%20fill%3D%22%23d67328%22%2F%3E%3Cpath%20fill%3D%22%23ffbe47%22%20d%3D%22M9%2017h46v14Q32%2044%209%2031Z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23703917%22%20stroke-width%3D%227%22%20d%3D%22M32%2034v11%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2242%22%20r%3D%225%22%20fill%3D%22%23fff28a%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2258%22%20height%3D%2217%22%20rx%3D%228%22%20fill%3D%22%2315948e%22%2F%3E%3Cpath%20stroke%3D%22%23ffed97%22%20stroke-width%3D%226%22%20d%3D%22M18%203v17m28%200V3%22%2F%3E%3C%2Fsvg%3E">
 <meta name="theme-color" content="#183527">
@@ -672,6 +656,11 @@ main:not(.still) .lastingPrize{animation:discoverPrize .52s ease-out}
 #atlas nav button:disabled{opacity:.48;cursor:default}
 .narrow #atlas .routeMenu{font-size:22px}
 
+#chooseLegacy{max-width:min(94vw,28rem);max-height:90dvh;border:0;border-radius:1.25rem;background:var(--cream);color:var(--ink);padding:1.3rem;touch-action:pan-y}
+#chooseLegacy::backdrop{background:#172d2799}
+#chooseLegacy h2{margin:0}
+#chooseLegacy button{display:flex;width:100%;margin:.6rem 0;white-space:normal;min-height:48px;height:auto;padding:.6rem;touch-action:pan-y}
+
 </style>
 <style>
 /* Adventurers’ Guild. The portrait stage uses a real-time transparent WebGL model. */
@@ -1264,6 +1253,9 @@ main.narrow.settingScene #guide #resume{height:62px}
 #guide .settingScroll p{font-size:.84em;line-height:1.63;font-weight:650}
 #guide .settingLink,#guide .settingSwitch,#guide .settingCircle{color:var(--brown)}
 #guide .settingScroll #fieldHelp{min-height:auto}
+#weaponSteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:4px 0 10px}
+#weaponSteps figure{margin:0;min-width:0;text-align:center;color:#156b59;line-height:1.4;font-size:.78em;font-weight:800}
+#weaponSteps .rehearsal{max-width:100%;width:6em;height:4em;margin:0 auto 4px}
 #guide #journeyActions{padding-top:18px}
 #guide #saveState{display:flex;flex-wrap:wrap;gap:11px;line-height:1.65;background:none;font-family:var(--type);font-weight:690;font-size:.85em;color:#73401a;justify-content:start;border-radius:0;padding:14px 0 22px;margin:0;border-bottom:2px solid var(--rule)}
 #guide #saveState :is(span,select){flex:1 0 100%;width:100%;white-space:normal}
@@ -1844,6 +1836,31 @@ main.scenePack:not(.cinema) #field,main.scenePack #mountains{filter:none}
 }
 main.pad~.pouch button:focus{outline:3px solid #ffdc78;outline-offset:-3px}
 main.pad~.pouch .kitCell:focus{background:#397360;box-shadow:inset 0 0 0 3px #fff29f}
+.pouch .packGhost.stowing{scale:.74;opacity:.78}
+.finds .pathNote{color:#fff8de;background:#132d27dc;border-radius:1.5em;padding:.44em 1em;text-shadow:none;max-width:94vw;white-space:normal;text-align:center;width:max-content}
+.gearHint{position:fixed;z-index:120;pointer-events:none;box-sizing:border-box;max-width:min(318px,94vw);width:max-content;background:#123832f5;color:#fff9e7;line-height:1.46;font-size:15px;font-weight:700;padding:12px 16px;border-radius:16px;box-shadow:0 6px 16px #09292433;text-wrap:pretty}
+@media(max-height:430px){.gearHint{font-size:14px;line-height:1.38;padding:9px 12px}.gearHint .rehearsal{flex-basis:66px;width:66px;height:48px}}
+.gearHint>*{display:block}
+.gearHint b{color:#ffdc83}
+.gearHint small,.pouch .recipeLine{font-size:.89em;margin-top:4px}
+.gearHint small{color:#b3efdf}
+.gearHint .study,.pouch .study{display:flex;align-items:center;gap:6px;margin-top:7px}
+.study>div>*{display:block;text-align:left}
+.study>div{font-size:.92em}
+.rehearsal{flex:0 0 86px;display:block;margin:0 auto;width:86px;height:62px;fill:none;stroke-linejoin:round;stroke:currentColor;stroke-linecap:round;stroke-width:2.25}
+.rehearsal .lead{opacity:.38;stroke-dasharray:4 5}
+.rehearsal .actor{fill:#ffcc5b;stroke:currentColor;stroke-width:1.6}
+.rehearsal .return{stroke-width:1.65;stroke-dasharray:3 4;opacity:.55}
+.rehearsal .burst,.rehearsal .target{fill:currentColor;fill-opacity:.16;transform-box:fill-box;transform-origin:center}
+.rehearsal.playing .ink{stroke-dasharray:1;animation:studyFire 1.7s ease-out infinite}
+.rehearsal.playing .burst{animation:studyPulse 1.7s ease-out infinite}
+@keyframes studyFire{0%{stroke-dashoffset:1}40%,100%{stroke-dashoffset:0}76%{opacity:1}100%{opacity:.25}}
+@keyframes studyPulse{0%{transform:scale(.4)}48%,100%{transform:scale(1)}76%{opacity:1}100%{opacity:.28}}
+.finds .fieldDrop{touch-action:none;-webkit-touch-callout:none}
+@media (prefers-reduced-motion:no-preference){
+ .pouch .shelfItem img,.pouch .packGhost,.finds .fieldDrop img{transition:scale .14s ease,opacity .14s}
+ .pouch .shelfItem:hover img{scale:1.07}
+}
 
 </style>
 <style>
@@ -2264,9 +2281,10 @@ main.inLab #controls #panelControls .deal:hover{outline:2px solid var(--gold);bo
 main.inLab #controls #panelControls .hot{border-radius:12px}
 
 </style>
-<meta name="application-version" content="13.0.0">
+<meta name="application-version" content="14.0.0-beta.1">
+<meta name="farbound-channel" content="beta">
 <meta name="description" content="和五位冒險者一起出發。自由移動、閃避和戰鬥，在背包拼出專屬招式，探索五個國度。">
-<link rel="preload" href="assets/city.4b4cfec62f7e4dc3.js" as="script">
+<link rel="preload" href="assets/city.abfc4609cd2b4fcd.js" as="script">
 <style>#arrival{position:fixed;inset:0;z-index:4500;background:#f9f0df;color:#00777b;transition:opacity .28s}
 #arrival:not([hidden]){display:flex;align-items:center;justify-content:center;flex-direction:column;padding-bottom:min(9vh,11vw)}
 #arrival .parcel{position:relative;width:min(55vw,54vh,322px);aspect-ratio:408/440;mask-image:radial-gradient(ellipse closest-side,#000 92%,transparent 100%);mask-size:134% 134%;mask-position:center;mask-repeat:no-repeat}
@@ -2445,17 +2463,20 @@ main.inLab #controls #panelControls .hot{border-radius:12px}
     <dt>Esc／H</dt><dd>暫停、設定與返回</dd></dl>
    </div>
    <div data-manual="expedition" hidden>
-    <h3>跟著引路鳥走</h3><p id="fieldHelp"></p>
+    <h3>循著金葉走</h3><p id="fieldHelp"></p>
     <h3>避開預警</h3><p>翻滾離開地面紅圈。面向飛彈，在快碰到時格擋便能反彈。</p>
     <h3>蓄滿五格</h3><p>技能命中、重擊或閃出紅圈獲得一格能量，精準格擋獲得兩格能量。蓄滿後點火焰施放奧義。</p>
-    <h3>挑戰首領</h3><p>五章依次有 4、6、8、8、10 區。封鎖後請擊敗所有敵人。每章首次通關必得永久收藏，通過第五章開放遠征與無盡模式。</p>
+    <h3>挑戰首領</h3><p>五章依次有 4、6、8、8、10 區。清光敵人，前路就會打開。每章首次通關必得永久收藏，通過第五章開放遠征與無盡模式。</p>
     <h3>營地重試</h3><p>累計通過不足八區時，在第 2 至 8 區倒下可重試，還原進區時的裝備和補給。每趟一次。</p>
    </div>
    <div data-manual="gear" hidden>
     <h3>選好旅裝</h3><p id="packHelp"></p>
+    <h3 id="weaponLesson"></h3>
+    <div id="weaponSteps"></div>
+    <p>任選一件都能強化普攻。第二次領獎加快攻速，第三次起可用連擊第三下或蓄力打出環攻。新旅程重新累積。</p>
     <h3>拼出招式</h3><p>輔助寶石與技能共邊就會發光。把質變寶石拖到亮框的技能或裝備上，可改變招式。用合成表預覽配方。</p>
     <h3>帶上補給</h3><p>藥水與開箱銅匙要放進背包才生效。暫存物品不會提供加成。</p>
-    <h3>整備與收藏</h3><p>地上拾獲的物品只在本趟生效。擊敗最終首領才有機會帶回永久收藏。回城後到噴泉用金幣強化。</p>
+    <h3>整備與收藏</h3><p>戰區拾取的裝備只用一趟。每章首通必得永久收藏，再戰首領也有機會掉落。回城後到噴泉用金幣強化。</p>
    </div>
   </div>
  </div>
@@ -2612,11 +2633,13 @@ window.farbound=(()=>{
  }
  layout()
  const resize=new ResizeObserver(layout);resize.observe(root)
+ const channel=document.querySelector('meta[name="farbound-channel"]')?.content
+ const suffix=channel==='beta'?'.Beta':channel==='dev'?'.Dev':''
  const slot=/^W9-/.test(params.get('challenge'))?'.Challenge.'+params.get('challenge'):params.get('slot')==='rookie'?'.Rookie':''
  let audio=true,motion=true
  try{
   for(const v of slot==='.Rookie'?[11]:[11,9,8,7,5]){
-   const o=JSON.parse(localStorage.getItem('StarKnight.Voyage.v'+v+slot+'.Options'))
+   const o=JSON.parse(localStorage.getItem('StarKnight.Voyage.v'+v+suffix+slot+'.Options'))
    if(o){audio=o.audio!==false;motion=o.motion!==false;break}
   }
  }catch{}
@@ -2677,7 +2700,7 @@ window.farbound=(()=>{
 </section>
 <script>'use strict'
 ;(()=>{
- const release={"blocks":{"motion":["assets/motion.5b16c208436e8ef4.bin",1785696],"heroes":["assets/heroes.0ec9dbf9bc3cecd6.bin",1003377],"friends":["assets/friends.bed95f682220da6c.bin",365584],"visitors":["assets/visitors.fc8aa658cdfca360.bin",826648],"items":["assets/items.d7a0814e25a5bec4.bin",1505048]},"url":"assets/city.4b4cfec62f7e4dc3.js","version":"13.0.0"}
+ const release={"blocks":{"motion":["assets/motion.5b16c208436e8ef4.bin",1785696],"heroes":["assets/heroes.0ec9dbf9bc3cecd6.bin",1003377],"friends":["assets/friends.bed95f682220da6c.bin",365584],"visitors":["assets/visitors.fc8aa658cdfca360.bin",826648],"items":["assets/items.d7a0814e25a5bec4.bin",1505048]},"url":"assets/city.abfc4609cd2b4fcd.js","version":"14.0.0-beta.1"}
  const curtain=document.getElementById('arrival'),progress=document.getElementById('journeyProgress')
  const cue=document.getElementById('arrivalCue'),again=document.getElementById('resumeArrival')
  const stage=document.querySelector('main'),clip=curtain.querySelector('video')
