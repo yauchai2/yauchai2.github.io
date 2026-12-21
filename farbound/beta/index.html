@@ -1862,6 +1862,24 @@ main.pad~.pouch .kitCell:focus{background:#397360;box-shadow:inset 0 0 0 3px #ff
  .pouch .shelfItem:hover img{scale:1.07}
 }
 
+/* Short alternatives below the world drops. The silhouettes stay in place. */
+.finds .fieldDrop.comparing i{box-shadow:0 0 0 3px #fff5bc,0 0 0 6px #15654c}
+.finds .lootTools{display:flex;gap:10px;justify-content:center;margin:5px auto 0;width:max-content;max-width:96vw}
+.finds .lootTools button{background:rgba(18,47,38,.87);border-radius:30px;padding:0 14px;font-size:clamp(14px,.9em,18px);color:#fff8de;min-height:40px;line-height:1.1}
+.finds .lootTools button:is(:hover,:focus-visible,[aria-pressed=true]){color:#17362b;background:#ffdf79}
+.finds .otherEffect{color:#ffe296}
+.finds .pickInfo :is(.dropEffect,.otherEffect){text-wrap:balance;line-height:1.32}
+@media (pointer:coarse){.finds .lootTools button{min-height:44px}}
+@media (max-height:510px){
+ .finds .pickInfo .takeDrop{min-height:32px}
+ .finds .lootTools{margin-top:3px}
+ .finds .lootTools button{min-height:34px}
+ .finds .pickInfo :is(.dropEffect,.otherEffect){width:100%;max-width:68vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+}
+.swapPractice{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#164333ed;color:#fff4ce;border:2px solid #fff6bc;border-radius:30px;padding:7px 19px;font-size:18px;min-height:44px;z-index:9}
+.swapPractice:is(:hover,:focus-visible){background:#ffe29a;color:#273921}
+@media(max-width:630px){.swapPractice{bottom:calc(84px + env(safe-area-inset-bottom));font-size:16px}}
+
 </style>
 <style>
 /* Pages share one palette. In the field only the game world is visible. */
@@ -2280,11 +2298,65 @@ main.inLab #controls #panelControls #go{background:var(--gold);color:var(--fores
 main.inLab #controls #panelControls .deal:hover{outline:2px solid var(--gold);box-shadow:none}
 main.inLab #controls #panelControls .hot{border-radius:12px}
 
+/* Optional notes share the existing paper pages. Only one line on the trail. */
+.stitch .stitchChange{font-size:1.06em;color:#116653;font-weight:800}
+.inn8 details.folio15,.evidence15 details{padding:8px 0;border-bottom:1px solid #b0864a50}
+.inn8 .folio15 summary,.evidence15 summary,.wishTrail,.undiscovered15{display:flex;align-items:center;gap:9px;flex-wrap:wrap;line-height:1.45}
+.inn8 .folio15 summary,.evidence15 summary{cursor:pointer;min-height:42px;list-style:none}
+.inn8 summary::-webkit-details-marker,.evidence15 summary::-webkit-details-marker{display:none}
+.inn8 .folio15 summary:after,.evidence15 summary:after{content:'›';font-size:20px;font-weight:800;line-height:1}
+.inn8 .folio15[open] summary:after,.evidence15 details[open] summary:after{transform:rotate(90deg)}
+.inn8 .folio15 summary small,.evidence15 summary small{margin-left:auto;font-size:.86em}
+.inn8 .folio15 summary span,.wishTrail span{display:inline-flex;isolation:isolate}
+.inn8 .folio15 summary img,.wishTrail img,.undiscovered15 img,.evidence15 img{width:34px;height:34px;object-fit:contain}
+.inn8 .folio15 summary img+img,.wishTrail img+img{margin-left:-6px}
+.inn8 .folio15 p,.evidence15 p{margin:.25em 0;font-size:.94em}
+.inn8 .folio15 button{margin:8px 0 0}
+.inn8 .folio15 button[aria-pressed=true],.wishTrail button[aria-pressed=true]{background:#176d56;color:#fffbe2}
+.undiscovered15{padding:14px 0;gap:3px}
+.undiscovered15 img{filter:brightness(0);opacity:.24}
+.undiscovered15 small{margin-left:auto}
+.evidence15{margin:0 auto 14px;max-width:100%;text-align:start}
+.evidence15>small{display:block;margin:8px 0}
+.wishTrail{margin:16px 0;padding:12px 0;border-block:1px solid #aa743950}
+.wishTrail small{flex-basis:100%;text-align:left}
+.wishTrail button{margin-left:auto}
+main[data-reading] #finish .endText>small.playResult{font-size:16px;letter-spacing:0;color:#fff3a3}
+@media(hover:hover){.inn8 .folio15 summary:hover,.evidence15 summary:hover{color:#0a755d}}
+@media(max-width:420px){
+ .inn8:has(.folio15) nav{gap:4px}
+ .inn8:has(.folio15) nav button{font-size:14px;white-space:normal;min-width:0}
+ .inn8 .folio15 summary,.evidence15 summary,.wishTrail{gap:5px;font-size:14px}
+ .inn8 .folio15 summary img,.wishTrail img,.undiscovered15 img,.evidence15 img{width:26px;height:26px}
+}
+
+.kitPlan15{font-size:.93em;line-height:1.36;margin:6px 0}
+.kitPlan15 summary{cursor:pointer;line-height:1.45;padding:.32em 0;color:var(--ocean,#086254)}
+.kitPlan15 summary:is(:focus-visible,:hover){text-decoration:underline;text-underline-offset:.2em}
+.kitPlan15[open] summary{font-weight:800}
+.pouch .kitPlan15 summary{color:#9cf1da}
+.pouch .kitPlan15 p{margin:3px 0}
+
+/* Keep the two immediate choices together. Optional details are independent
+   disclosures with full-width targets on touch as well as on a desktop. */
+.road9 #moreSchools{display:block;width:100%;min-height:44px;margin:0 0 12px}
+.road9 article>details,.road9 article>details.bond9{
+ border-block-start:1px solid #17473729;border-radius:0;padding:0 4px;margin:0;
+ background:none;line-height:1.45
+}
+.road9 article>details>summary{
+ display:flex;align-items:center;justify-content:space-between;list-style:none;
+ min-height:44px;gap:8px;cursor:pointer
+}
+.road9 article>details>summary::after{content:'›';font-size:20px}
+.road9 article>details[open]>summary::after{transform:rotate(90deg)}
+.road9 article>details>summary:is(:focus-visible,:hover){color:#087159;text-decoration:underline;text-underline-offset:.18em}
+
 </style>
-<meta name="application-version" content="14.0.0-beta.1">
+<meta name="application-version" content="15.0.0-beta.1">
 <meta name="farbound-channel" content="beta">
 <meta name="description" content="和五位冒險者一起出發。自由移動、閃避和戰鬥，在背包拼出專屬招式，探索五個國度。">
-<link rel="preload" href="assets/city.abfc4609cd2b4fcd.js" as="script">
+<link rel="preload" href="assets/city.7766d029095cf42b.js" as="script">
 <style>#arrival{position:fixed;inset:0;z-index:4500;background:#f9f0df;color:#00777b;transition:opacity .28s}
 #arrival:not([hidden]){display:flex;align-items:center;justify-content:center;flex-direction:column;padding-bottom:min(9vh,11vw)}
 #arrival .parcel{position:relative;width:min(55vw,54vh,322px);aspect-ratio:408/440;mask-image:radial-gradient(ellipse closest-side,#000 92%,transparent 100%);mask-size:134% 134%;mask-position:center;mask-repeat:no-repeat}
@@ -2700,7 +2772,7 @@ window.farbound=(()=>{
 </section>
 <script>'use strict'
 ;(()=>{
- const release={"blocks":{"motion":["assets/motion.5b16c208436e8ef4.bin",1785696],"heroes":["assets/heroes.0ec9dbf9bc3cecd6.bin",1003377],"friends":["assets/friends.bed95f682220da6c.bin",365584],"visitors":["assets/visitors.fc8aa658cdfca360.bin",826648],"items":["assets/items.d7a0814e25a5bec4.bin",1505048]},"url":"assets/city.abfc4609cd2b4fcd.js","version":"14.0.0-beta.1"}
+ const release={"blocks":{"motion":["assets/motion.5b16c208436e8ef4.bin",1785696],"heroes":["assets/heroes.0ec9dbf9bc3cecd6.bin",1003377],"friends":["assets/friends.bed95f682220da6c.bin",365584],"visitors":["assets/visitors.fc8aa658cdfca360.bin",826648],"items":["assets/items.d7a0814e25a5bec4.bin",1505048]},"url":"assets/city.7766d029095cf42b.js","version":"15.0.0-beta.1"}
  const curtain=document.getElementById('arrival'),progress=document.getElementById('journeyProgress')
  const cue=document.getElementById('arrivalCue'),again=document.getElementById('resumeArrival')
  const stage=document.querySelector('main'),clip=curtain.querySelector('video')
