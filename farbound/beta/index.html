@@ -1691,7 +1691,10 @@ main.scenePack:not(.cinema) #field,main.scenePack #mountains{filter:none}
 .fieldDrop :is(img,canvas),.flyHome{width:76%;height:76%;pointer-events:none;object-fit:contain;filter:drop-shadow(0 2px 2px #1e291c99) drop-shadow(0 0 3px #fffbcb);transition:scale .18s;animation:drift 1.48s ease-in-out infinite alternate;animation-delay:calc(-.734s * var(--step))}
 .flyHome{position:fixed;z-index:21;animation:none}
 .fieldDrop[aria-pressed=true] :is(img,canvas),.fieldDrop:focus-visible :is(img,canvas){scale:1.19;filter:drop-shadow(0 0 1px white) drop-shadow(0 0 8px var(--gleam)) drop-shadow(0 3px 3px #293418c9)}
-.fieldDrop[aria-pressed=true] i{height:122%;opacity:.91}
+.fieldDrop[aria-pressed=true] i{height:105%;opacity:.7}
+.finds .fieldDrop:is(:focus-visible,[aria-pressed=true]){outline:none}
+.finds .fieldDrop:is(:focus-visible,[aria-pressed=true])::before{bottom:1%;width:76%;height:22%;border:2px solid #fff6b5;border-radius:50%;background:#81441a46;box-shadow:0 2px 2px #65390e77,0 0 9px #ffd55c88}
+.finds .fieldDrop:focus-visible::before{outline:2px solid #59431f;outline-offset:-4px}
 .fieldDrop[aria-pressed=true]::after{height:18%;opacity:1}
 @keyframes land{0%{transform:translate(calc((1.5 - var(--step)) * var(--span) * .83),-45%) scale(.1);opacity:0}45%{transform:translate(calc((1.5 - var(--step)) * var(--span) * .18),-65%) scale(1.02);opacity:1}85%{transform:translate(0,3%) scale(.96)}100%{transform:none}}
 @keyframes drift{from{translate:0 0}to{translate:0 -8%}}
@@ -1848,6 +1851,8 @@ main.pad~.pouch .kitCell:focus{background:#397360;box-shadow:inset 0 0 0 3px #ff
 .study>div>*{display:block;text-align:left}
 .study>div{font-size:.92em}
 .rehearsal{flex:0 0 86px;display:block;margin:0 auto;width:86px;height:62px;fill:none;stroke-linejoin:round;stroke:currentColor;stroke-linecap:round;stroke-width:2.25}
+.dropEffect:has(svg){display:flex;gap:8px;align-items:center;justify-content:center}
+.dropEffect .rehearsal{height:40px;width:58px;flex-basis:58px;margin:0;color:#fffbd6;filter:drop-shadow(0 1px 2px #052816)}
 .rehearsal .lead{opacity:.38;stroke-dasharray:4 5}
 .rehearsal .actor{fill:#ffcc5b;stroke:currentColor;stroke-width:1.6}
 .rehearsal .return{stroke-width:1.65;stroke-dasharray:3 4;opacity:.55}
@@ -1864,9 +1869,11 @@ main.pad~.pouch .kitCell:focus{background:#397360;box-shadow:inset 0 0 0 3px #ff
 
 /* Short alternatives below the world drops. The silhouettes stay in place. */
 .finds .fieldDrop.comparing i{box-shadow:0 0 0 3px #fff5bc,0 0 0 6px #15654c}
-.finds .lootTools{display:flex;gap:10px;justify-content:center;margin:5px auto 0;width:max-content;max-width:96vw}
-.finds .lootTools button{background:rgba(18,47,38,.87);border-radius:30px;padding:0 14px;font-size:clamp(14px,.9em,18px);color:#fff8de;min-height:40px;line-height:1.1}
-.finds .lootTools button:is(:hover,:focus-visible,[aria-pressed=true]){color:#17362b;background:#ffdf79}
+.finds .lootTools{display:flex;gap:0;justify-content:center;margin:4px auto 0;width:max-content;max-width:96vw}
+.finds .lootTools button{border-radius:24px;padding:0 14px;font-size:clamp(14px,.9em,18px);color:#fffbe9;min-height:40px;line-height:1.1;text-shadow:0 2px 3px #0a1a12,0 1px 8px #122f24}
+.finds .lootTools button+button::before{content:'';position:absolute;left:-1px;width:1px;height:1em;background:#fff4cc8a}
+.finds .lootTools button:is(:hover,:focus-visible,[aria-pressed=true]){color:#fff0a9;background:#14362db8}
+@media (pointer:coarse){.finds .lootTools{background:#16312bd4;border-radius:32px}}
 .finds .otherEffect{color:#ffe296}
 .finds .pickInfo :is(.dropEffect,.otherEffect){text-wrap:balance;line-height:1.32}
 @media (pointer:coarse){.finds .lootTools button{min-height:44px}}
@@ -1879,6 +1886,28 @@ main.pad~.pouch .kitCell:focus{background:#397360;box-shadow:inset 0 0 0 3px #ff
 .swapPractice{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#164333ed;color:#fff4ce;border:2px solid #fff6bc;border-radius:30px;padding:7px 19px;font-size:18px;min-height:44px;z-index:9}
 .swapPractice:is(:hover,:focus-visible){background:#ffe29a;color:#273921}
 @media(max-width:630px){.swapPractice{bottom:calc(84px + env(safe-area-inset-bottom));font-size:16px}}
+/* A pair of small prints links the two eligible objects in the clearing. */
+.finds .fieldDrop.trace16::after{
+ opacity:1;bottom:3%;width:19%;height:17%;
+ background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 23' fill='%23fff2a9'%3E%3Cellipse cx='13' cy='4' rx='3.2' ry='3.8'/%3E%3Cellipse cx='5' cy='7' rx='3' ry='3.5' transform='rotate(-25 5 7)'/%3E%3Cellipse cx='21' cy='7' rx='3' ry='3.5' transform='rotate(25 21 7)'/%3E%3Cpath d='M4 17C5 14 9 10 13 10S21 14 22 17C23 21 20 23 16 22Q13 21 10 22C6 23 3 21 4 17'/%3E%3C/svg%3E");
+ filter:drop-shadow(0 1px 2px #43270e);transform:rotate(11deg)
+}
+.finds .pickInfo .trailOffer,.finds .pickInfo .rearrange{color:#fff2b9;font-size:.92em}
+.branches:has(.pursuitPath){gap:0;background:#153c32e3;border-radius:40px;padding:3px}
+.branches .pursuitPath{min-height:44px;background:none;padding-inline:16px}
+.branches .pursuitPath[aria-pressed=true]{background:#ffe091;color:#18392e}
+.finds .branches:has(.pursuitPath) + .pathNote{bottom:calc(max(11px,env(safe-area-inset-bottom)) + 56px);background:none;text-shadow:0 1px 2px #0a211c,0 2px 7px #112e18,0 2px 10px #052816}
+.finds .pursuitPath:hover,.finds .pursuitPath:focus-visible{box-shadow:0 0 0 2px #ffeb99}
+.pouch .kitCell.shiftFrom{outline:2px dashed #a95427;outline-offset:-4px}
+.pouch .kitCell.shiftTo{box-shadow:inset 0 0 0 3px #0b8e75}
+.pouch .packProposal{font-size:.96em;color:#15664d}
+@media(max-width:360px){
+ .branches .pursuitPath{padding-inline:9px}
+}
+@media(max-width:530px),(max-height:510px){
+ .finds .lootTools{gap:5px}
+ .finds .lootTools button{padding-inline:10px}
+}
 
 </style>
 <style>
@@ -2353,10 +2382,10 @@ main[data-reading] #finish .endText>small.playResult{font-size:16px;letter-spaci
 .road9 article>details>summary:is(:focus-visible,:hover){color:#087159;text-decoration:underline;text-underline-offset:.18em}
 
 </style>
-<meta name="application-version" content="15.0.0-beta.3">
+<meta name="application-version" content="16.0.0-beta.1">
 <meta name="farbound-channel" content="beta">
 <meta name="description" content="和五位冒險者一起出發。自由移動、閃避和戰鬥，在背包拼出專屬招式，探索五個國度。">
-<link rel="preload" href="assets/city.ab31eadd33fac13e.js" as="script">
+<link rel="preload" href="assets/city.4041226659e4aff0.js" as="script">
 <style>#arrival{position:fixed;inset:0;z-index:4500;background:#f9f0df;color:#00777b;transition:opacity .28s}
 #arrival:not([hidden]){display:flex;align-items:center;justify-content:center;flex-direction:column;padding-bottom:min(9vh,11vw)}
 #arrival .parcel{position:relative;width:min(55vw,54vh,322px);aspect-ratio:408/440;mask-image:radial-gradient(ellipse closest-side,#000 92%,transparent 100%);mask-size:134% 134%;mask-position:center;mask-repeat:no-repeat}
@@ -2707,7 +2736,23 @@ window.farbound=(()=>{
  const resize=new ResizeObserver(layout);resize.observe(root)
  const channel=document.querySelector('meta[name="farbound-channel"]')?.content
  const suffix=channel==='beta'?'.Beta':channel==='dev'?'.Dev':''
- const slot=/^W9-/.test(params.get('challenge'))?'.Challenge.'+params.get('challenge'):params.get('slot')==='rookie'?'.Rookie':''
+ 'use strict'
+// Used before the first frame (sound and motion) and by the game itself.
+// Never take the publishing channel from a URL. Only accept known subslots.
+function saveSlot(search){
+ const params=new URLSearchParams(search)
+ const rookieSlot=params.get('slot')==='rookie'
+ const bridge16=/^(plain|courier|duel)$/.exec(params.get('bridge')||'')?.[1]
+ const code=bridge16?'W9-0-ranger-0-16273-0-0-0':params.get('challenge')||''
+ const challenge8=/^W9-([0-4])-(knight|mage|warrior|ranger|assassin)-([0-2])-(\d{1,10})-([012])-([0-3])-([012])(?:-([0-4]))?$/.exec(code)
+ const echo16=!!challenge8&&!bridge16&&params.get('echo')==='1'
+ const classic16=!challenge8&&params.get('classic')==='1'
+ const suffix=bridge16?'.Bridge.'+bridge16:echo16?'.Echo.'+code:challenge8?'.Challenge.'+code:
+  classic16?'.Classic15':rookieSlot?'.Rookie':''
+ return {suffix,rookieSlot,bridge16,challenge8,echo16,classic16}
+}
+
+ const slot=saveSlot(location.search).suffix
  let audio=true,motion=true
  try{
   for(const v of slot==='.Rookie'?[11]:[11,9,8,7,5]){
@@ -2772,7 +2817,7 @@ window.farbound=(()=>{
 </section>
 <script>'use strict'
 ;(()=>{
- const release={"blocks":{"motion":["assets/motion.5b16c208436e8ef4.bin",1785696],"heroes":["assets/heroes.0ec9dbf9bc3cecd6.bin",1003377],"friends":["assets/friends.bed95f682220da6c.bin",365584],"visitors":["assets/visitors.fc8aa658cdfca360.bin",826648],"items":["assets/items.9c6a4ea06698b4a9.bin",2737040]},"url":"assets/city.ab31eadd33fac13e.js","version":"15.0.0-beta.3"}
+ const release={"blocks":{"motion":["assets/motion.5b16c208436e8ef4.bin",1785696],"heroes":["assets/heroes.0ec9dbf9bc3cecd6.bin",1003377],"friends":["assets/friends.bed95f682220da6c.bin",365584],"visitors":["assets/visitors.fc8aa658cdfca360.bin",826648],"items":["assets/items.9c6a4ea06698b4a9.bin",2737040]},"url":"assets/city.4041226659e4aff0.js","version":"16.0.0-beta.1"}
  const curtain=document.getElementById('arrival'),progress=document.getElementById('journeyProgress')
  const cue=document.getElementById('arrivalCue'),again=document.getElementById('resumeArrival')
  const stage=document.querySelector('main'),clip=curtain.querySelector('video')
