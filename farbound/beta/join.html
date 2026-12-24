@@ -2,7 +2,7 @@
 <html lang="zh-Hant" data-guest>
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="18.0.0-beta.3">
+<meta name="application-version" content="18.0.0-beta.4">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f8f2df">
 <meta name="referrer" content="no-referrer">
@@ -238,8 +238,468 @@ dialog.pair18::backdrop{background:var(--page);backdrop-filter:none;-webkit-back
 const {db,guild,jobs}={"db":{"W01":{"name":"潮汐法珠"},"W02":{"name":"露芽短劍"},"W03":{"name":"晨曦長劍"},"W04":{"name":"藍鋼長槍"},"W05":{"name":"麥芽木鎚"},"W06":{"name":"天雷戰鎚"},"W07":{"name":"海風翼弩"},"W08":{"name":"潮汐三叉杖"},"W09":{"name":"橡木飛盾"},"W10":{"name":"紫晶魔導書"},"W11":{"name":"赤熊拳套"},"W12":{"name":"咚咚戰鼓"},"W13":{"name":"旋葉飛刃"},"W14":{"name":"珊瑚手斧"},"W15":{"name":"新月鐮"},"W16":{"name":"潮聲鈴杖"},"W17":{"name":"日耀飛鏢"},"W18":{"name":"極光大劍"},"W19":{"name":"翠羽月弓"},"W20":{"name":"雙音叉"},"W21":{"name":"海蛇雙刃"},"W22":{"name":"霹靂雷刃"},"W23":{"name":"熔火鎖鏈"},"W24":{"name":"黎明晶輪"},"G01":{"name":"火球"},"G02":{"name":"熾焰地帶"},"G03":{"name":"冰晶箭"},"G04":{"name":"雷弧"},"G05":{"name":"旋風"},"G06":{"name":"隕石"},"G07":{"name":"護壁"},"G08":{"name":"回春"},"G09":{"name":"芽靈"},"G10":{"name":"石衛"},"G11":{"name":"潮汐"},"G12":{"name":"霜環"},"S01":{"name":"分裂"},"S02":{"name":"連鎖"},"S03":{"name":"增幅"},"S04":{"name":"迅捷"},"S05":{"name":"擴域"},"S06":{"name":"延時"},"S07":{"name":"迴響"},"S08":{"name":"共生"},"S09":{"name":"厚壁"},"S10":{"name":"滋養"},"S11":{"name":"霜緩"},"S12":{"name":"共鳴"},"A01":{"name":"赤羽頭盔"},"A02":{"name":"林間兜帽"},"A03":{"name":"鎖甲背心"},"A04":{"name":"暮光法袍"},"A05":{"name":"飛翼靴"},"A06":{"name":"雲棉手套"},"A07":{"name":"緋紅披風"},"A08":{"name":"藤葉護腕"},"R01":{"name":"赤曜戒"},"R02":{"name":"月露戒"},"R03":{"name":"琥珀吊墜"},"R04":{"name":"四葉幸運草"},"R05":{"name":"晴雨耳墜"},"R06":{"name":"餘暉懷錶"},"C01":{"name":"紅莓藥水"},"C02":{"name":"魔力藥水"},"C03":{"name":"蜂蜜麵包"},"C04":{"name":"薄荷糖"},"C05":{"name":"不死鳥之羽"},"C06":{"name":"換物券"},"M01":{"name":"魔晶砂"},"M02":{"name":"虹晶簇"},"M03":{"name":"露草"},"M04":{"name":"金線軸"},"T01":{"name":"回梭"},"T02":{"name":"環繞"},"T03":{"name":"伏印"},"T04":{"name":"流痕"},"T05":{"name":"鏡心"},"T06":{"name":"合靈"},"T07":{"name":"幻鋒"},"T08":{"name":"裂地"},"T09":{"name":"光織"},"T10":{"name":"天河"},"T11":{"name":"弦月"},"T12":{"name":"折躍"},"G13":{"name":"星芒盾擊"},"G14":{"name":"守誓聖印"},"G15":{"name":"破曉槍陣"},"G16":{"name":"地裂"},"G17":{"name":"戰吼"},"G18":{"name":"烈火飛輪"},"G19":{"name":"棱晶散射"},"G20":{"name":"秘法渦心"},"G21":{"name":"折光移形"},"G22":{"name":"穿林箭"},"G23":{"name":"棘網"},"G24":{"name":"疾風箭雨"},"G25":{"name":"蝕月毒鏢"},"G26":{"name":"暮色煙幕"},"G27":{"name":"鏡影步"},"W25":{"name":"鷹翼長弓"},"W26":{"name":"青芽短弓"},"W27":{"name":"熔岩巨斧"},"W28":{"name":"曙光銀槍"},"W29":{"name":"月虹法典"},"W30":{"name":"蜂羽短弓"},"W31":{"name":"雷鷹重弩"},"W32":{"name":"夜幕鉤鐮"},"W33":{"name":"熔核拳套"},"R07":{"name":"守誓典籍"},"H01":{"name":"蜜蠟花"},"H02":{"name":"迴潮珠"},"H03":{"name":"螢燈籠"},"H04":{"name":"暖心郵封"},"H05":{"name":"歸航鐘"},"C07":{"name":"寶箱銅匙"}},"guild":{"knight":{"name":"騎士"},"warrior":{"name":"戰士"},"mage":{"name":"法師"},"ranger":{"name":"遊俠"},"assassin":{"name":"刺客"}},"jobs":["knight","warrior","mage","ranger","assassin"]}
 ;
 'use strict'
-// A guest only needs a video surface, permission-free audio cues and input.
-// No player profile, analytics, inventory, music library or WebGL engine.
+// Shared by the game, the lightweight guest and Studio. Each name resolves to
+// an actual stereo Sound performance. Variations are separate physical takes.
+const Foley=(()=>{
+ const files={"air":"assets/fx_air.3b7a65fb87e914f9.mp3","alarm":"assets/fx_alarm.a046220c275a99d7.mp3","arrow-b":"assets/fx_arrow-b.fc7e4b3482ac0736.mp3","arrow":"assets/fx_arrow.9a46c3a97357e13b.mp3","bag":"assets/fx_bag.a26498d2e572dcbd.mp3","bamboo":"assets/fx_bamboo.e06d89d92fc37da7.mp3","bee":"assets/fx_bee.ce9f5b3a00d92d24.mp3","bell":"assets/fx_bell.31ab994ffa72d623.mp3","blaze":"assets/fx_blaze.7f0977cc4bfc6832.mp3","block":"assets/fx_block.1dfd2e6c23f064f1.mp3","bloom":"assets/fx_bloom.b16f713ab2ab8980.mp3","bolt-b":"assets/fx_bolt-b.a4c9f6bb029267a0.mp3","bolt":"assets/fx_bolt.7879bc93d34f099e.mp3","book":"assets/fx_book.a43f5a3ba647658b.mp3","bounce-b":"assets/fx_bounce-b.5c94b0269c9eabd8.mp3","bounce":"assets/fx_bounce.82c53aee079a9221.mp3","bow":"assets/fx_bow.66c4e89870c0266e.mp3","break":"assets/fx_break.fbe53962531fbb07.mp3","breeze":"assets/fx_breeze.beb785391baa5926.mp3","brush":"assets/fx_brush.9d0d8debccf457e2.mp3","bubble":"assets/fx_bubble.a56a29723e73b2e6.mp3","build":"assets/fx_build.b05a059573e48b05.mp3","burble":"assets/fx_burble.f5a6b0635c5cabd1.mp3","burn":"assets/fx_burn.bb9f4c70b522a4cc.mp3","chest":"assets/fx_chest.9bff86daa23ffc09.mp3","chips":"assets/fx_chips.3b5d5fc0cf56e4bf.mp3","clay":"assets/fx_clay.3f221b63f2380452.mp3","close":"assets/fx_close.ab3296e6ed31f322.mp3","coast":"assets/fx_coast.1758f5d73d2819df.mp3","coin":"assets/fx_coin.f1b424e23a3db0b2.mp3","crack-b":"assets/fx_crack-b.d2657e4f7ee7bc86.mp3","crack-c":"assets/fx_crack-c.09e26a51f646c19b.mp3","crack":"assets/fx_crack.df6743b5a91d2a72.mp3","crush":"assets/fx_crush.a221a3a21f672b6c.mp3","cut":"assets/fx_cut.0bedbbebe9c98c6e.mp3","dash":"assets/fx_dash.cb4ae7e4287640b4.mp3","down":"assets/fx_down.b993b5c5db4f4251.mp3","draw":"assets/fx_draw.3c25476b30c3d50e.mp3","drip-b":"assets/fx_drip-b.1fad633cc3d7ad56.mp3","drip":"assets/fx_drip.3b24980b5c08bda9.mp3","embers":"assets/fx_embers.c9aa21bc12391119.mp3","fall":"assets/fx_fall.f68b24e6e4908d78.mp3","falls":"assets/fx_falls.551fff9c98dcc10c.mp3","flame":"assets/fx_flame.7bb213b1318137ef.mp3","flap":"assets/fx_flap.0b5e31a2cfd55752.mp3","flicker":"assets/fx_flicker.c0646e4e186c6ef2.mp3","flint":"assets/fx_flint.dd6ab6c3e577c50a.mp3","flourish":"assets/fx_flourish.06fad294887b6fc8.mp3","fold":"assets/fx_fold.eb1a1e13e7ca6d6e.mp3","freeze":"assets/fx_freeze.8db4cd12f21a8900.mp3","frost-b":"assets/fx_frost-b.661b6a789db5dae4.mp3","frost-c":"assets/fx_frost-c.6e1e0f68d035cf1b.mp3","frost":"assets/fx_frost.485ba6f106139aa3.mp3","frostair":"assets/fx_frostair.f9d489bb41e934e1.mp3","gate":"assets/fx_gate.45d09e98739f6d58.mp3","gem-b":"assets/fx_gem-b.a0fadbbaf9b18c54.mp3","gem":"assets/fx_gem.94976c4c5092a74d.mp3","grass1":"assets/fx_grass1.547a6d1de708fc9b.mp3","grass2":"assets/fx_grass2.601423282cff0e03.mp3","grass3":"assets/fx_grass3.5235e6aa55c79c3f.mp3","grass4":"assets/fx_grass4.05456624dc03caaf.mp3","gravel":"assets/fx_gravel.8183a26f2fd2bf3c.mp3","gravel1":"assets/fx_gravel1.6b5b05136d699c8e.mp3","gravel2":"assets/fx_gravel2.ad2af43c6f1ae96f.mp3","gravel3":"assets/fx_gravel3.ae6ea7cacb7faa9a.mp3","gravel4":"assets/fx_gravel4.93f7f31851a32930.mp3","grind":"assets/fx_grind.52cb9a161ea97e38.mp3","gust":"assets/fx_gust.2b5757163ffcf359.mp3","harbor":"assets/fx_harbor.6be77295b18e1b64.mp3","heavy":"assets/fx_heavy.bf28bc94f712cd33.mp3","hit1":"assets/fx_hit1.9f3146bdcab6989e.mp3","hit2":"assets/fx_hit2.7193750982bed79e.mp3","hit3":"assets/fx_hit3.303050185c3fd87e.mp3","hurt":"assets/fx_hurt.de25695d074aa049.mp3","ice":"assets/fx_ice.af45c03f0816b1ce.mp3","jewel":"assets/fx_jewel.e6461691b5c5fb5f.mp3","jug":"assets/fx_jug.3e42e94e1e84f5bb.mp3","jump":"assets/fx_jump.97460d9cf414232b.mp3","key":"assets/fx_key.75c1f2dc8b907af4.mp3","kindle":"assets/fx_kindle.d0ac5e966d118f7f.mp3","knock":"assets/fx_knock.db24b88f6914c07c.mp3","latch":"assets/fx_latch.e56e0c18bf09fdb5.mp3","leaf":"assets/fx_leaf.db64eca54969b3aa.mp3","leaves":"assets/fx_leaves.58f46daa2156e12d.mp3","light":"assets/fx_light.0db2f9783586879a.mp3","lock":"assets/fx_lock.8ecb591137546c93.mp3","map":"assets/fx_map.3d9ff9319eae155f.mp3","meadow":"assets/fx_meadow.cdab844fd5797d5d.mp3","notch":"assets/fx_notch.ea0fa35d4165cd66.mp3","open":"assets/fx_open.ff101ef1fde1d3a4.mp3","page":"assets/fx_page.602499a9973c3232.mp3","parry":"assets/fx_parry.0d48eb2e3b7267e9.mp3","pick":"assets/fx_pick.23761b8ccf8966fe.mp3","place":"assets/fx_place.7b9aa130611448dc.mp3","plank1":"assets/fx_plank1.2ba35f6592923c76.mp3","plank2":"assets/fx_plank2.e5189a7671862c2e.mp3","plank3":"assets/fx_plank3.390c53567d2b2220.mp3","plank4":"assets/fx_plank4.936a563227fe81b1.mp3","poppy":"assets/fx_poppy.e829644920438bf5.mp3","punch":"assets/fx_punch.6e316ebf04d5e962.mp3","relic":"assets/fx_relic.2d519a1c1a4faa01.mp3","roll-b":"assets/fx_roll-b.bad91ed2c67af795.mp3","roll":"assets/fx_roll.619118c048fe8196.mp3","rubble":"assets/fx_rubble.f2c29a2fdab34ec7.mp3","rumble":"assets/fx_rumble.db66758301e2f6e9.mp3","satchel":"assets/fx_satchel.1d453b947d69af27.mp3","shatter":"assets/fx_shatter.0a3344a70650483d.mp3","shield":"assets/fx_shield.b8c7cf87b2b10a2f.mp3","shine":"assets/fx_shine.f0732baab3ab0c42.mp3","slam":"assets/fx_slam.05b5ca2b4b1d0afc.mp3","slice1":"assets/fx_slice1.e004ee6e4eba6a3a.mp3","slice2":"assets/fx_slice2.83cccf5448df0c2a.mp3","slice3":"assets/fx_slice3.bda58b82ed5ca371.mp3","smallbell":"assets/fx_smallbell.c4cfd7f4118f3771.mp3","smith":"assets/fx_smith.4b878bf4ab97818d.mp3","snow1":"assets/fx_snow1.d55d1ec635a201af.mp3","snow2":"assets/fx_snow2.7896d5ecb900508f.mp3","snow3":"assets/fx_snow3.86fec6e443701412.mp3","snow4":"assets/fx_snow4.a74255b12188995f.mp3","spark":"assets/fx_spark.25bb38f33da68f52.mp3","spin":"assets/fx_spin.5e3a3fcd5a27c65c.mp3","splash":"assets/fx_splash.62a819b9985ec597.mp3","spray":"assets/fx_spray.303b825daccb3b74.mp3","springs":"assets/fx_springs.25846ba6cf4ace0c.mp3","stamp":"assets/fx_stamp.e187763bf446d3f6.mp3","stone1":"assets/fx_stone1.03214fa92e5b68e8.mp3","stone2":"assets/fx_stone2.7e5d8057cd688c35.mp3","stone3":"assets/fx_stone3.2082886fa809a6d9.mp3","stream":"assets/fx_stream.d00954255a10f598.mp3","string-b":"assets/fx_string-b.b0eeed6eecfc83c9.mp3","string":"assets/fx_string.5bc013ae40f29360.mp3","summit":"assets/fx_summit.01aa1bbfd1e11cc9.mp3","surge":"assets/fx_surge.f070be154b5890c5.mp3","tap":"assets/fx_tap.c7dadcc4bc0d8413.mp3","target":"assets/fx_target.1872323e38cdf451.mp3","thunder":"assets/fx_thunder.5fe95d642f168a9d.mp3","thwack":"assets/fx_thwack.b58f4971c35b6562.mp3","tick":"assets/fx_tick.2d87d20c36e8dfa4.mp3","treasure":"assets/fx_treasure.5d1e9a79617410aa.mp3","turn":"assets/fx_turn.16f0197bcf762a8f.mp3","veil":"assets/fx_veil.8409b59d50402a24.mp3","warning":"assets/fx_warning.acb57d61fc8fa237.mp3","water-key1":"assets/fx_water-key1.f08c77f980853505.mp3","water-key2":"assets/fx_water-key2.9668b50414bb1658.mp3","water-key3":"assets/fx_water-key3.b4c38b5ad48ca25b.mp3","water-key4":"assets/fx_water-key4.e752153fcc1f364d.mp3","water-key5":"assets/fx_water-key5.80cf856e53b4fe6e.mp3","weight":"assets/fx_weight.c4b9312139bb479f.mp3","whirl":"assets/fx_whirl.15c2c825f065da0b.mp3","wind":"assets/fx_wind.ccf982d80506c884.mp3","woods":"assets/fx_woods.1998e8c930e546ec.mp3"}
+ const cues=Object.create(null)
+ const surface={grass:'grass1 grass2 grass3 grass4',wood:'plank1 plank2 plank3 plank4',
+  stone:'stone1 stone2 stone3',grit:'gravel1 gravel2 gravel3 gravel4',snow:'snow1 snow2 snow3 snow4'}
+ const environments=['meadow','coast','woods','frostair','summit']
+ const beds=[...environments,'harbor','stream','falls']
+ const source=id=>files[id]||'foley/'+id+'.mp3'
+ const add=(events,clips,gain=.45,gap=65,priority=2)=>{
+  const samples=clips.split(' ')
+  for(const event of events.split(' ')){
+   if(cues[event])throw Error('Duplicate Foley event '+event)
+   cues[event]={samples,gain,gap,priority}
+  }
+ }
+ // Handles and bindings
+ add('hover','tick',.14,120,0)
+ add('tap','tap',.27,48,1)
+ add('wait','jug',.2,180,1)
+ add('pick','pick',.36)
+ add('drop','place',.32)
+ add('turn','turn',.26)
+ add('bag','bag',.32,150)
+ add('path','map',.3,230)
+ add('focus','page',.25)
+ add('socket','gem gem-b',.39,120)
+ add('forge','smith',.48,180)
+ add('relic','jewel',.41)
+ add('relicGold','treasure',.48)
+ add('castRelic myth11','relic',.53)
+ add('coin','coin',.26,100,1)
+ add('unlock','chest',.49)
+ add('vault11','lock',.42)
+ add('built','build',.52)
+ add('trait charged','shine',.35,240)
+ add('start','open',.41,200,3)
+ add('win','treasure',.52,360,4)
+ add('lose','down',.53,360,4)
+ // Places, letters and encounters
+ add('pinwheel','flourish',.37,140)
+ add('orange','brush',.32)
+ add('oven','close',.43)
+ add('gateBell','bell',.45,200,3)
+ add('gateLift','grind',.45,200,3)
+ add('wake18','surge',.48,210)
+ add('plip','bounce bounce-b bubble',.34,135)
+ add('leaf','leaf leaves',.21,145,0)
+ add('buzz','bee',.29,290)
+ add('nectar','poppy',.31)
+ add('returnBee','flap',.4)
+ add('postmark','stamp',.45)
+ add('rescue18','flourish',.47)
+ add('lettersHome','smallbell',.55,270,4)
+ add('keepsake','relic',.55,270,4)
+ add('resonance','jewel',.35)
+ for(const [i,sample] of ['jug','bamboo','clay','latch','key','gate'].entries())add('gate'+i,sample,.39)
+ for(const [i,sample] of ['flap','burble','book','frost-b','shine'].entries()){
+  add('letter18'+i,sample,.38,50,3)
+  add('pond'+i+' pond'+i+'!','water-key'+(i+1),.51,55,3)
+ }
+ // Movement and the sound of each surface
+ for(const [id,samples] of Object.entries(surface))add('step-'+id,samples,.21,123,0)
+ add('grassStep',surface.grass,.18,124,0)
+ add('dash','roll roll-b',.45,110)
+ add('evade','dash',.43,150)
+ add('leap','jump',.42,150)
+ add('snap','crack crack-b',.31)
+ add('slash reverse thrust release-sword release-daggers','slice1 slice2 slice3',.35,62)
+ add('heavy release-axe','weight',.51)
+ add('release-maul','slam',.51)
+ add('release-fist','punch',.43)
+ add('release-lance','cut',.41)
+ add('release-crescent spin','spin',.42)
+ add('crash','crush',.52,141)
+ add('shatter','shatter',.4,174)
+ add('topple','fall',.36,120)
+ add('hit','hit1 hit2 hit3',.37)
+ add('chip','knock',.22,120,0)
+ add('hurt','hurt',.59,130,3)
+ add('guard','block',.43,103)
+ add('parry','parry',.54,110,3)
+ add('stagger','shield',.51,163,3)
+ add('alert','warning',.45,370,3)
+ add('pulseAlert','alarm',.54,580,3)
+ for(const [kind,normal,strong] of [
+  ['edge','hit1 hit2 hit3','crack-c'],['string','target thwack','heavy'],['guard','shield block','parry'],
+  ['weight','punch slam','crush'],['crystal','frost frost-c','break']
+ ]){
+  add('impact-'+kind,normal,.36,76)
+  add('impact-'+kind+'-strong',strong,.51,96,3)
+ }
+ // Spell gestures follow the same contact markers as the models.
+ add('cast','light',.26,116)
+ add('skill','gem gem-b',.32,180)
+ add('G01 fireCast','flame',.47)
+ add('fireDraw','spark',.26)
+ add('fireHit','kindle',.44,138)
+ add('fireWall hearth1','blaze',.28,229)
+ add('G02 hearth0','burn',.38,154)
+ add('emberDraw','flint',.27)
+ add('hearth2','flicker',.31,216)
+ add('hearth3 ash','embers',.27,233)
+ add('G03 shardCast','freeze',.4)
+ add('shardDraw','frost-c',.27)
+ add('crystalBreak','break',.4,160)
+ add('crystalChip','frost-b',.26,160)
+ add('G04 arcCast','crack',.45)
+ add('arcDraw','flint',.26)
+ for(const [i,s] of ['crack-b','crack-c','crack','flint','spark'].entries())add('zap'+i,s,.4-i*.034,123)
+ add('G05 whirl0','wind',.4)
+ add('windDraw','breeze',.28)
+ add('whirl1','whirl',.34)
+ add('whirl2','gust',.34)
+ add('whirlStop','brush',.28)
+ add('G06 rockHit','rubble',.58,175,3)
+ add('stoneDraw','chips',.32)
+ add('fallingRock','rumble',.42)
+ add('rockAfter','gravel',.33,180)
+ add('G07 wardRise','shine',.37,190)
+ add('wardDraw','latch',.24)
+ add('wardTap','gem gem-b',.32,107)
+ add('wardPop','ice',.43,145)
+ add('G08 springHarp','springs',.42)
+ add('springDraw','bloom',.29)
+ add('G09','flap',.38)
+ add('G10','grind',.39)
+ add('G11 waveBreak','surge splash',.45,240)
+ add('tideDraw','burble',.29)
+ add('waveEcho','spray',.3,165)
+ add('G12 iceOpen glacial','ice',.38,210)
+ add('iceDraw','freeze',.28)
+ add('iceStep','snow1 snow2 snow3',.22,137)
+ add('iceRipple0','frost',.35)
+ add('iceRipple1','frost-b',.32)
+ add('iceRipple2','frost-c',.31)
+ add('iceClose','break',.36,180)
+ add('G13 release-buckler','draw',.39)
+ add('G14 release-codex','book',.4)
+ add('G15','block',.44)
+ add('G16','slam',.45)
+ add('G17','crush',.5)
+ add('G18','spin',.47)
+ add('G19 release-wand','veil',.35)
+ add('G20 release-orb','bubble',.39)
+ add('G21','thunder',.41,265)
+ add('G22 release-longbow','string string-b',.4)
+ add('G23','arrow arrow-b',.4)
+ add('G24 release-shortbow','bow',.4)
+ add('release-crossbow','bolt bolt-b',.4)
+ add('bowDraw','notch',.27)
+ add('skyBow','string-b',.46)
+ add('gust0','arrow',.33)
+ add('gust1','arrow-b',.33)
+ add('gust2','air',.44)
+ add('G25 release-stars','cut',.36)
+ add('G26','breeze',.39)
+ add('G27 mirrorLand','light',.43)
+ add('mirrorDraw','fold',.31)
+ add('mirrorSlip','air',.34)
+ add('mirrorEcho','whirl',.26)
+ add('ray','arrow-b',.29)
+ add('moon','drip drip-b',.29)
+ add('fold','fold',.34)
+ add('eruption','thunder',.48,270)
+ add('cover-slime','bounce',.43)
+ add('cover-knight','satchel',.38)
+ add('cover-start','smallbell',.37)
+ add('cover-audio','tap',.37)
+ // Keep native elements made during the user's start gesture. The online
+ // build loads the world later, so the cover hands over its unused voices.
+ const shelf=typeof window==='undefined'?[]:window.farbound?.shelf||[]
+ function prepare(n=24){
+  if(typeof Audio!=='function')return
+  while(shelf.length<n)shelf.push(new Audio())
+ }
+ function take(){return shelf.pop()||new Audio()}
+ function release(a,short=false){
+  a.onplaying=a.onpause=a.onerror=a.onended=null
+  a.pause();a.loop=false
+  // A short clip can be reused as-is. A forced load() on every eviction
+  // makes WebKit stall while it tears down the previous decoder.
+  if(!short&&a.removeAttribute){a.removeAttribute('src');a.load()}
+  if(shelf.length<24)shelf.push(a)
+ }
+ // Native media playback only. No oscillator, generated buffer or transposition.
+ function pool(limit=10,onError=()=>{}){
+  const active=new Set(),idle=new Map(),until=Object.create(null),next=Object.create(null)
+  let level=1,last=-1,serial=0
+  const stats={blocked:0,late:0,busy:0}
+  function giveBack(v,retire=false){
+   if(!active.delete(v))return
+   const a=v.player
+   a.onended=a.onerror=a.onplaying=null
+   a.pause()
+   if(a.error||retire){release(a);return}
+   const earlier=idle.get(v.key)
+   if(earlier)release(earlier,true)
+   idle.delete(v.key)
+   idle.set(v.key,a)
+   if(idle.size>limit){
+    const key=idle.keys().next().value
+    release(idle.get(key),true);idle.delete(key)
+   }
+  }
+  function volume(v){
+   v.player.volume=Math.min(1,v.gain*level)
+   v.player.muted=level===0
+  }
+  function play(id,scale=1){
+   const cue=cues[id]
+   if(!cue||document.hidden||level<=0)return
+   const now=performance.now()
+   if(now<until[id])return
+   const {samples,gain,gap,priority}=cue
+   const index=next[id]||0,key=samples[index],stamp=++serial
+   if(now-last<28&&priority===0)return
+   if(active.size>=limit){
+    const oldest=[...active].sort((a,b)=>a.priority-b.priority||a.stamp-b.stamp)[0]
+    if(oldest.priority>priority){stats.busy++;return}
+    giveBack(oldest)
+   }
+   until[id]=now+gap;last=now
+   next[id]=(index+1)%samples.length
+   // During a fresh gesture a new player can open the clip directly. Keep
+   // the prepared voices available for attacks and music between gestures.
+   const cached=idle.get(key)
+   const fresh=!cached&&typeof navigator!=='undefined'&&navigator.userActivation?.isActive
+   const player=cached||(fresh?new Audio(source(key)):take())
+   idle.delete(key)
+   const v={player,key,gain:gain*scale/(1+.10*active.size),priority,stamp}
+   active.add(v)
+   volume(v)
+   player.onended=()=>giveBack(v)
+   player.onerror=()=>{if(active.has(v)){onError(key);giveBack(v)}}
+   player.onplaying=()=>{
+    if(active.has(v)&&performance.now()-now>480&&priority<3){stats.late++;giveBack(v)}
+   }
+   try{
+    if(!cached&&!fresh)player.src=source(key)
+    if(cached&&player.currentTime&&!player.ended)player.currentTime=0
+    player.play().catch(e=>{
+     if(!active.has(v))return
+     if(e.name==='NotAllowedError')stats.blocked++
+     else if(e.name!=='AbortError')onError(key)
+     giveBack(v,true)
+    })
+   }catch{onError(key);giveBack(v)}
+   return key
+  }
+  function stop(){for(const v of active)giveBack(v)}
+  function set(value){level=Math.min(1,Math.max(0,value));if(!level)stop();else active.forEach(volume)}
+  return {play,stop,set,stats,get count(){return active.size}}
+ }
+ return {cues,source,beds,environments,pool,shelf,prepare,take,release}
+})()
+
+;
+'use strict'
+// Both players use the same scene rules. Each browser plays its own recordings.
+// The guest needs neither a save nor a local copy of the world.
+const Score=(()=>{
+ const files={"camp":"assets/camp.6f7c612c770dd526.mp3","battle":"assets/battle.e059e93c3d8c8be1.mp3","boss":"assets/boss.3534c3d5301ae40a.mp3","clear":"assets/clear.8eb436d5cbd01c91.mp3","realm1_camp":"assets/realm1_camp.8700d5c9c05d755a.mp3","realm1_battle":"assets/realm1_battle.2c8e49eef003f65a.mp3","realm2_camp":"assets/realm2_camp.c26beaf5fc5a6cb3.mp3","realm3_camp":"assets/realm3_camp.f17c819aefefa91f.mp3","realm4_camp":"assets/realm4_camp.88a5b76dfe1b63c5.mp3","town":"assets/town.3c5c49b3688b2119.mp3","homecoming":"assets/score_homecoming.fef92aa647953926.mp3","postwhale":"assets/score_postwhale.c3b7caf82bca0acd.mp3","realm1_boss":"assets/score_realm1_boss.f9b32888a78fc370.mp3","realm2_battle":"assets/score_realm2_battle.0cc83563a53c47f0.mp3","realm2_boss":"assets/score_realm2_boss.857c62a7c9fab2c3.mp3","realm3_battle":"assets/score_realm3_battle.561c8b850095ef80.mp3","realm3_boss":"assets/score_realm3_boss.1510596d7170e45e.mp3","realm4_battle":"assets/score_realm4_battle.bcec196eab762713.mp3","realm4_boss":"assets/score_realm4_boss.777c2d7028324f48.mp3","rival":"assets/score_rival.05c3066521833bf8.mp3","setback":"assets/score_setback.d5f931829d15d61c.mp3"}
+ const accents=new Set(['rival','clear','setback','homecoming'])
+ // The role list drives both in-game playback and the Studio index. The
+ // original chapter data remains available for the unchanged arrangements.
+ const features=['title','town','rival','setback','clear','homecoming','postwhale']
+ const arrangements=new Set(['realm1_boss','realm2_battle','realm2_boss','realm3_battle','realm3_boss','realm4_battle','realm4_boss'])
+ const chapterTrack=(ch,role)=>ch?'realm'+ch+'_'+role:role
+ function catalogue(chapters){
+  const list=features.map(id=>({id,once:accents.has(id)}))
+  for(const ch of chapters.keys())for(const role of ['camp','battle','boss']){
+   const id=chapterTrack(ch,role)
+   list.push({id,role,ch,remade:arrangements.has(id)})
+  }
+  return list
+ }
+ function source(id){
+  if(files[id])return files[id]
+  if(id==='title'&&window.farbound?.titleSong)return window.farbound.titleSong
+  if(arrangements.has(id)||features.includes(id)&&id!=='town'&&id!=='clear')return 'score/'+id.replaceAll('_','-')+'.mp3'
+  const src=window.soundBank?.[id]||window.realmMusic?.[id]
+  if(src)return /^(?:assets\/|data:)/.test(src)?src:'data:audio/mpeg;base64,'+src
+ }
+ const clamp=n=>Math.min(1,Math.max(0,n))
+ function create(limit=10){
+  const loadErrors=[]
+  function report(id){if(!loadErrors.includes(id))loadErrors.push(id)}
+  const clips=Object.create(null)
+  const m={state:'running',active:'',last:{},clips,loadErrors,report,
+   effects:Foley.pool(limit,report),soundNext:0,blocked:false,clearDone:false,
+   scene:'',denied:0,token:null,accent:'',mix,beds,stop,resume,track}
+  let timer=0,stage=null,settings=null
+  // Return to the same performance between rooms instead of repeating the
+  // opening bar every time the hero briefly leaves melee range.
+  const resumeAt=new Map()
+  const remember=id=>/(?:^|_)(camp|battle)$/.test(id)||id==='town'
+  function retire(id){
+   const t=clips[id]
+   if(!t)return
+   if(remember(id)&&t.started&&t.player.currentTime>.1){
+    resumeAt.set(id,{time:t.player.currentTime,stamp:performance.now()})
+   }
+   delete clips[id]
+   Foley.release(t.player)
+  }
+  function schedule(){
+   if(!timer&&m.state==='running')timer=setTimeout(fade,32)
+  }
+  function fade(){
+   timer=0
+   for(const [id,t] of Object.entries(clips)){
+    if(t.target&&!t.started)continue
+    // On some phones the system volume is read-only. Never run a timer
+    // indefinitely trying to read back the value we just wrote.
+    const d=t.target-t.gain
+    if(Math.abs(d)>.0025){
+     t.gain+=d*(t.target&&accents.has(id)?.4:.19)
+     t.player.volume=clamp(t.gain);schedule()
+    }else if(!t.target)retire(id)
+    else t.player.volume=t.gain=t.target
+   }
+  }
+  function finish(id){
+   if(id!==m.accent)return
+   m.accent=''
+   if(id==='clear')m.clearDone=true
+   if(stage&&settings&&m.state==='running')mix(stage,settings)
+  }
+  function denied(t){
+   if(!t.blocked)m.denied++
+   t.started=false;t.blocked=m.blocked=true
+  }
+  function start(id,t){
+   if(!t.target||t.waiting||t.starting||t.blocked||!t.player.paused||m.state!=='running')return
+   const a=t.player,run=++t.run
+   t.starting=true
+   // Starting at volume 0 and subsequently raising it can cause an
+   // automatic pause in WebKit. Start softly at a nonzero gain instead.
+   a.volume=t.gain=Math.max(.001,t.target*(accents.has(id)?.82:.10))
+   const fail=err=>{
+    if(clips[id]!==t||run!==t.run)return
+    t.starting=false
+    if(err.name==='NotAllowedError'){denied(t);return}
+    if(err.name==='AbortError')return
+    report(id);retire(id);finish(id)
+   }
+   try{
+    a.play().then(()=>{if(t.run===run)t.starting=false},fail)
+   }catch(err){fail(err)}
+  }
+  function track(id,target,environment=false,waiting=false){
+   let t=clips[id]
+   target=clamp(target)
+   if(!t){
+    if(!target)return
+    const url=environment?Foley.source(id):source(id)
+    if(!url){report(id);return}
+    const a=Foley.take()
+    t=clips[id]={player:a,environment,target,started:false,blocked:false,run:0,gain:0}
+    a.loop=!accents.has(id)
+    a.preload='auto'
+    a.muted=false
+    a.onplaying=()=>{
+     if(clips[id]!==t)return
+     if(!t.target||m.state==='paused'){a.pause();return}
+     t.started=true;t.blocked=false;schedule()
+    }
+    a.onpause=()=>{
+     if(clips[id]===t&&a.paused&&!a.ended&&m.state==='running'&&t.target&&!document.hidden)denied(t)
+    }
+    a.onended=()=>{
+     if(clips[id]!==t||!accents.has(id))return
+     retire(id);finish(id)
+    }
+    a.onerror=()=>{
+     if(clips[id]!==t||!a.error)return
+     report(id);retire(id);finish(id)
+    }
+    a.src=url
+    const position=resumeAt.get(id)
+    if(position&&performance.now()-position.stamp<120000){
+     try{a.currentTime=position.time}catch{}
+    }
+   }
+   t.waiting=waiting;t.target=target
+   if(target)start(id,t)
+   if(!target||t.started)schedule()
+  }
+  function stop(reset=false){
+   m.state='paused';m.effects.stop();clearTimeout(timer);timer=0
+   for(const [id,t] of Object.entries(clips)){
+    if(reset||!t.target){retire(id);continue}
+    ++t.run;t.starting=t.started=t.blocked=false
+    t.player.pause()
+   }
+   if(reset){
+    m.active=m.scene=m.accent='';m.token=null;stage=settings=null
+    resumeAt.clear();m.clearDone=m.blocked=false
+   }
+  }
+  function resume(){
+   if(m.state!=='running'||!m.blocked)return
+   m.blocked=false
+   for(const [id,t] of Object.entries(clips)){
+    if(!t.target||!t.blocked)continue
+    t.blocked=false
+    start(id,t)
+   }
+  }
+  function mix(next,prefs){
+   if(!next){stop(true);return}
+   if(!prefs.audio||document.hidden){stop();return}
+   m.state='running';settings=prefs;stage=next
+   const {ch,role,token,quiet}=next
+   const scene=role+':'+ch
+   const boss=role==='boss'||role==='postwhale',fighting=boss||role==='battle'
+   if(scene!==m.scene||boss&&token!==m.token){
+    // A re-render, a pause, or a brief break in combat may not restart a sting.
+    if(m.accent){
+     if(m.accent===role||boss&&m.accent==='rival')retire(m.accent)
+     else track(m.accent,0)
+    }
+    m.scene=scene;m.clearDone=false
+    m.accent=boss&&token!==m.token?'rival':accents.has(role)?role:''
+    if(boss)m.token=token
+    if(role==='town'||role==='clear'||role==='setback')m.token=null
+   }
+   const volume=clamp(prefs.music)*.57
+   if(!volume&&m.accent){
+    if(m.accent==='clear')m.clearDone=true
+    m.accent=''
+   }
+   const end=role==='homecoming'
+   const bed=role==='town'||end?'town':role==='postwhale'?role:chapterTrack(ch,fighting?role:'camp')
+   const level=quiet?.40:role==='setback'?.22:1
+   m.effects.set(clamp(prefs.effects))
+   m.bed=clamp(prefs.ambience)*(end?.09:quiet?.14:fighting?.16:.33)
+   m.active=m.accent&&m.accent!=='rival'?m.accent:bed
+   for(const [id,t] of Object.entries(clips)){
+    if(!t.environment&&id!==m.active&&id!==m.accent)track(id,0)
+   }
+   // Preload the encounter music during the entrance flourish. Its first
+   // beat should not fight a second melody or depend on writable volume.
+   track(m.active,volume*(m.accent&&m.accent!=='rival'?1:level),false,m.accent==='rival')
+   if(m.accent==='rival')track('rival',volume)
+  }
+  function beds(ch,levels){
+   if(m.state!=='running')return
+   const values={...levels,[Foley.environments[ch]]:.78}
+   for(const name of Foley.beds)track(name,(values[name]||0)*m.bed,true)
+  }
+  return m
+ }
+ return {catalogue,source,create,chapterTrack}
+})()
+
+;
+'use strict'
+// Music and effects are optional and played on this device.
+// No player profile, analytics, inventory or WebGL engine.
 const bound=(x,a,b)=>Math.max(a,Math.min(b,x))
 function node(tag,parent,text,cls){
  const n=document.createElement(tag)
@@ -254,47 +714,27 @@ function button(parent,label,fn,cls){
  return n
 }
 function closeIcon(parent,fn){const b=button(parent,'×',fn,'icon');b.ariaLabel='返回';return b}
-const prefs={audio:false}
-let ctx,out,latest=0
+const prefs={audio:false,music:.6,effects:.8,ambience:.5}
+let mixer=null
 function initSound(){
- const Audio=window.AudioContext||window.webkitAudioContext
- if(!Audio){prefs.audio=false;return}
- if(!ctx){
-  ctx=new Audio()
-  out=ctx.createGain();out.gain.value=0;out.connect(ctx.destination)
- }
- ctx.resume().catch(()=>{})
+ if(!prefs.audio||document.hidden||typeof Audio!=='function')return
+ if(!mixer){
+  Foley.prepare(20)
+  mixer=Score.create(7)
+  mixSound()
+ }else mixer.resume()
 }
 function mixSound(){
- if(!ctx)return
- out.gain.setTargetAtTime(prefs.audio&&!document.hidden&&!Ferry.music?.quiet ? 0.12:0,ctx.currentTime,.02)
+ if(!mixer)return
+ const guest=Ferry.music
+ mixer.mix(guest,prefs)
+ if(guest)mixer.beds(guest.ch,guest.levels)
 }
 function sound(id){
- if(!prefs.audio||!ctx||ctx.state!=='running'||document.hidden)return
- const t=ctx.currentTime
- if(t<latest+.04&&!id.startsWith('pond'))return
- latest=t
- const down=id==='lose'||id==='hurt'||id==='alert'||id==='pulseAlert'
- const bell=id==='coin'||id==='keepsake'||id==='gateBell'||id==='socket'
- const triumph=id==='win'||id==='rescue18'||id==='postmark'||id==='lettersHome'
- const hit=id.startsWith('impact')||id==='crash'||id==='topple'
- const melody=[392,440,523.25,587.33,659.26]
- const garden=[261.63,329.63,392,440,523.25],note=garden[+id[4]]
- const town={pinwheel:[369.99,440,493.88,587.33,659.26],oven:[329.63,392,523.25],orange:[440,277.18,392],wake18:[311.13,415.30,261.63,329.63]}
- const notes=id.startsWith('pond')&&note?[note,...(id.endsWith('!')?garden.map(f=>f*1.5):[])]:
-  town[id]|| (triumph?[392,523.25,659.26]:down?[196,146.83]:bell?[659.26,880]:
-  id.startsWith('letter18')?[melody[Number(id.at(-1))]||523.25]:hit?[260]:[392])
- for(const [i,f] of notes.entries()){
-  const at=t+i*.085,osc=ctx.createOscillator(),vol=ctx.createGain()
-  osc.type=hit||down?'triangle':'sine'
-  osc.frequency.setValueAtTime(f,at)
-  if(hit)osc.frequency.exponentialRampToValueAtTime(78,at+.06)
-  vol.gain.setValueAtTime(.001,at);vol.gain.exponentialRampToValueAtTime(.65,at+.006)
-  vol.gain.exponentialRampToValueAtTime(.0001,at+(hit ? .1 : .34))
-  osc.connect(vol);vol.connect(out);osc.start(at);osc.stop(at+.37)
- }
+ if(prefs.audio&&!document.hidden&&mixer?.state==='running'&&!Ferry.music?.quiet)mixer.effects.play(id)
 }
 function receiveGuest(){
+ for(const event of ['pointerdown','keydown','touchend'])document.addEventListener(event,initSound,{capture:true,passive:true})
  const relinquish=()=>{Pairing.release();mixSound()}
  window.addEventListener('blur',relinquish)
  document.addEventListener('visibilitychange',relinquish)
@@ -415,11 +855,21 @@ const Ferry=window.Ferry=(()=>{
  let brush=null,session=null,song=null
  const effects=['coin','win','forge','alert','snap','impact-crystal','impact-edge','impact-string','impact-guard','impact-weight','hurt','dash','guard','stagger','crash','topple','lose','socket','gateBell','plip','keepsake','postmark','rescue18','letter180','letter181','letter182','letter183','letter184','lettersHome','pulseAlert',
   'pinwheel','oven','orange','wake18',...[0,1,2,3,4].flatMap(i=>['pond'+i,'pond'+i+'!'])]
+ // Keep the original indices stable for older guests. Extended cues are
+ // validated by name against each device's own list, never as media URLs.
+ const songs=['camp','battle','boss','clear','town','setback','homecoming','postwhale']
+ const beds=['harbor','stream','falls']
+ const knownCue=name=>typeof name==='string'&&Object.hasOwn(Foley.cues,name)&&!name.startsWith('cover-')
  const games=['wind','baker','tree','bell','pad']
  function cue(name){
   if(!session?.host||!open(session)||modal&&modal!=='homecoming')return
   const i=effects.indexOf(name)
-  if(i===-1)return
+  if(i===-1){
+   if(!knownCue(name)||name==='hover'||name==='tap')return
+   const next=session.effectNext??=Object.create(null),time=now()
+   if(time<next[name])return
+   next[name]=time+Foley.cues[name].gap
+  }
   // A volley can produce dozens of hits. Limit that burst without muting
   // another player's town interaction, a rescue, or a victory on this tick.
   if(name.startsWith('impact-')||name==='coin'||name==='plip'||name==='snap'){
@@ -427,7 +877,7 @@ const Ferry=window.Ferry=(()=>{
    if(t-(session.effectAt??-Infinity)<65)return
    session.effectAt=t
   }
-  send(session,['effect',i])
+  send(session,['effect',i<0?name:i])
  }
  const supported=()=>typeof RTCPeerConnection==='function'&&typeof view.captureStream==='function'
  const open=s=>s===session&&!!s&&(s.lan?s.joined&&s.pipe.readyState===1:s.pipe?.readyState==='open')
@@ -436,6 +886,7 @@ const Ferry=window.Ferry=(()=>{
   const s=session
   if(!s)return
   session=null;song=null
+  if(!s.host)mixSound()
   clearTimeout(s.timeout);clearTimeout(s.lost);clearInterval(s.timer)
   s.gather?.()
   s.pipe?.close()
@@ -516,8 +967,10 @@ const Ferry=window.Ferry=(()=>{
     brush.drawImage(view,0,0)
     s.stream?.getVideoTracks()[0]?.requestFrame?.()
    }
-   const music=scene[0]==='pause'?-1:atHome()?4:phase==='victory'?3:phase==='fight'&&leg.danger?(leg.isBoss?2:1):0
-   send(s,['track',terrain.chapter,music])
+   const {ch,role,quiet}=soundScene()
+   const music=scene[0]==='pause'?-1:songs.indexOf(role)
+   const levels=fieldLevels()
+   send(s,['track',ch,music,wave,beds.map(id=>Math.round((levels[id]||0)*100)),quiet?1:0])
   }else send(s,['keys',s.bits,1,Math.round(1000*innerWidth/Math.max(1,innerHeight))])
  }
  function receive(s,text){
@@ -539,11 +992,17 @@ const Ferry=window.Ferry=(()=>{
     else Duet.resetKeys()
    }
    if(kind==='mark'&&Number.isInteger(a)&&a>=0&&a<4&&!modal&&Duet.mode==='host')Duet.choose(a,true)
-  }else if(kind==='effect'&&Number.isInteger(a)&&effects[a])sound(effects[a])
-  else if(kind==='track'&&Number.isInteger(a)&&a>=0&&a<5&&Number.isInteger(b)&&b>=-1&&b<=4){
-   if(song?.tag!==a+':'+b){
-    const start=['camp','battle','boss','clear','town'][Math.max(0,b)]
-    song={tag:a+':'+b,ch:a,name:b>=0&&b<3&&a?'realm'+a+'_'+start:start,quiet:b===-1}
+  }else if(kind==='effect'){
+   if(Number.isInteger(a)&&effects[a])sound(effects[a])
+   else if(knownCue(a))sound(a)
+  }else if(kind==='track'&&Number.isInteger(a)&&a>=0&&a<5&&Number.isInteger(b)&&b>=-1&&b<songs.length){
+   if(c!==undefined&&(!Number.isSafeInteger(c)||c<0))return
+   if(d!==undefined&&(!Array.isArray(d)||d.length!==3||!d.every(n=>Number.isInteger(n)&&n>=0&&n<=100)))return
+   if(e!==undefined&&e!==0&&e!==1)return
+   if(song?.tag!==text){
+    const role=songs[b]||(song?.ch===a?song.role:'camp')
+    const levels=Object.fromEntries(beds.map((id,i)=>[id,(d?.[i]||0)/100]))
+    song={tag:text,ch:a,role,token:c??0,quiet:b===-1||e===1,levels}
     mixSound()
    }
   }else if(kind==='scene'){
@@ -1200,14 +1659,14 @@ const Pairing=(()=>{
   video.play?.().catch(()=>{})
   const back=btn(page,'hangup','離開',close,'guestExit')
   back.ariaLabel='結束連線'
-  const audio=btn(page,'voice',prefs.audio?'靜音':'開啟音效',()=>{
+  const audio=btn(page,'voice',prefs.audio?'靜音':'開啟聲音',()=>{
    prefs.audio=!prefs.audio
    if(prefs.audio)initSound()
    if(!receiver)saveSettings()
    mixSound()
-   audio.textContent=prefs.audio?'靜音':'開啟音效'
+   audio.textContent=prefs.audio?'靜音':'開啟聲音'
   },'guestExit left')
-  audio.ariaLabel='切換遊戲音效'
+  audio.ariaLabel='切換遊戲聲音'
   notice=node('p',page,'2P　'+guild[role].name,'guestNotice')
   notice.role='status'
   options=node('nav',page,null,'suggestions');options.hidden=true
